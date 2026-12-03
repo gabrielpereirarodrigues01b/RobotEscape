@@ -98,14 +98,47 @@ public class GameManager : MonoBehaviour
             Lose("Você caiu da fábrica!");
         }
 
-#if ENABLE_LEGACY_INPUT_MANAGER
         // Atalho: R reinicia depois de vencer/perder.
-        if (!IsPlaying && Input.GetKeyDown(KeyCode.R))
+        if (!IsPlaying && RestartKeyPressed())
         {
             RestartLevel();
         }
+    }
+
+    private static bool RestartKeyPressed()
+    {
+#if ENABLE_INPUT_SYSTEM
+        // Projeto usa o Input System novo (Active Input Handling = Input System Package).
+        var keyboard = UnityEngine.InputSystem.Keyboard.current;
+        return keyboard != null && keyboard.rKey.wasPressedThisFrame;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+        return Input.GetKeyDown(KeyCode.R);
+#else
+        return false;
 #endif
     }
+
+    // ------------------------------------------------------------------
+    // Testes rápidos pelo Inspector (Play Mode): clique na engrenagem do
+    // componente GameManager > escolha a opção. Útil para demonstrar as
+    // mecânicas mesmo antes da fase estar completa.
+    // ------------------------------------------------------------------
+
+    [ContextMenu("Teste: coletar 1 bateria")]
+    private void DebugCollectBattery() => CollectBattery();
+
+    [ContextMenu("Teste: vencer")]
+    private void DebugWin()
+    {
+        if (!HasAllBatteries) Debug.Log("[Teste] Vitória forçada (normalmente exige as 3 baterias).");
+        Win();
+    }
+
+    [ContextMenu("Teste: perder")]
+    private void DebugLose() => Lose("Teste de derrota pelo Inspector.");
+
+    [ContextMenu("Teste: reiniciar fase")]
+    private void DebugRestart() => RestartLevel();
 
     // ------------------------------------------------------------------
     // Baterias e pontuação

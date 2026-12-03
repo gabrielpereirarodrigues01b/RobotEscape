@@ -16,10 +16,28 @@ Copiar a pasta `Assets/Scripts/Gameplay/` para dentro do projeto Unity (mesmo ca
 | `PressurePlate.cs` | Placa de pressão ativada por uma caixa empurrada (interação com o cenário). |
 | `MovingGate.cs` | Portão que abre/fecha pelos eventos da placa. |
 | `PlayerUtils.cs` | Reconhece o jogador pela tag `Player` (mesmo com collider em objeto filho). |
+| `Editor/RobotEscapeMechanicsTools.cs` | Menu **Robot Escape** no editor: monta as mecânicas na cena com 1 clique e verifica os vínculos. |
 
-Funciona em Unity 2020.3 ou mais nova (incluindo Unity 6), com o Input System antigo ou o novo.
+Projeto em Unity 6000.3 com o Input System novo (a tecla R de reinício usa o Input System). Cenas reais: `MainMenu` (menu) e `SampleScene` (fase).
 
-## 2. Montagem na cena `RobotFactory`
+## 1.1 Jeito rápido: menu Robot Escape (recomendado)
+
+1. Abrir `Assets/Scenes/SampleScene.unity`.
+2. Menu **Robot Escape > Montar mecânicas na cena aberta**. Cria (sem duplicar o que já existe):
+   - `GameManager`;
+   - prefab `Assets/Prefabs/Battery.prefab` + **3 instâncias**;
+   - `ExitDoor` (DoorPanel + StatusLight + ExitZone) já com os campos ligados;
+   - `DangerArea` (piso vermelho, derrota) e `KillZone` abaixo da fase (queda/buraco, derrota);
+   - `PressurePlate` + portão, com On Pressed → `MovingGate.Open` e On Released → `MovingGate.Close`;
+   - uma caixa de teste com Rigidbody, só se ainda não houver nenhuma caixa física na cena;
+   - materiais em `Assets/Materials`.
+   Tudo fica dentro do objeto **"Mecanicas (Gabriel Nogueira)"**. As posições são provisórias: o Heraldo move cada item para o lugar certo da fase.
+3. `Ctrl+S` para salvar a cena.
+4. Menu **Robot Escape > Verificar vínculos das mecânicas**. Mostra o que está OK, o que falta (problemas) e o que depende dos colegas (avisos). Exemplos: tag `Player`, 3 baterias, prefab, porta ligada, ExitZone, perigos, EventSystem, cenas no Build Settings.
+
+Se preferir montar à mão, siga a seção 2.
+
+## 2. Montagem manual na cena `SampleScene`
 
 ### 2.1 Jogador (combinar com o Lucas Lozano)
 - O objeto do robô **precisa da tag `Player`**.
@@ -28,7 +46,7 @@ Funciona em Unity 2020.3 ou mais nova (incluindo Unity 6), com o Input System an
 ### 2.2 GameManager
 1. `GameObject > Create Empty` → nome `GameManager`.
 2. Adicionar `GameManager.cs`.
-3. Conferir: Batteries Required = 3, Points Per Battery = 100, Win Bonus = 500, Fall Y Limit = -10 (abaixo do chão da fase), Menu Scene Name = `Menu`.
+3. Conferir: Batteries Required = 3, Points Per Battery = 100, Win Bonus = 500 (ou 0, se o grupo decidir pontuação final de 300), Fall Y Limit = -10 (abaixo do chão da fase), Menu Scene Name = `MainMenu`.
 
 ### 2.3 Bateria (prefab com 3 instâncias)
 1. Criar um `Cylinder` pequeno (escala 0.4, 0.6, 0.4), material amarelo/verde.
@@ -72,7 +90,7 @@ Versão com placa:
 4. A caixa empurrável precisa de `Rigidbody` (não-kinematic).
 
 ### 2.7 Build Settings
-`File > Build Settings`: adicionar as cenas **Menu** (índice 0) e **RobotFactory** (índice 1).
+Já configurado no repositório: **MainMenu** (índice 0) e **SampleScene** (índice 1).
 
 ## 3. Integração com os colegas
 
@@ -152,7 +170,23 @@ A cena precisa de um **EventSystem** para os botões funcionarem. A tecla **R** 
 > **Reinício:** após vitória ou derrota, o botão "Reiniciar" (ou tecla R) recarrega a fase do zero.
 > **Interação com o cenário:** caixas físicas podem ser empurradas para liberar caminhos ou pressionar uma placa que abre um portão.
 
-## 7. Como explicar o código na apresentação
+## 7. Roteiro de demonstração das mecânicas (apresentação)
+
+Com a fase integrada (jogando normalmente):
+1. **Porta trancada:** ir até a porta sem baterias → luz vermelha, mensagem "Colete as 3 baterias!".
+2. **Coleta:** pegar a bateria do Desafio 1 (empurrar a caixa / caixa na placa abre o portão) → HUD 1/3, +100, som.
+3. **Desafio 2:** atravessar a área perigosa e pegar as outras duas → 3/3, porta fica verde e abre.
+4. **Vitória:** entrar na saída → tela de vitória, pontuação final.
+5. **Reinício:** botão Reiniciar (ou R) → tudo volta: 0/3, 0 pontos, porta fechada, baterias de volta.
+6. **Derrota:** pisar na área vermelha ou cair → tela de derrota com o motivo → reiniciar de novo.
+
+**Plano B** (se o controle do robô ou a fase não estiverem prontos): em Play Mode, selecionar o `GameManager`, clicar nos **⋮** do componente e usar **Teste: coletar 1 bateria** (3 vezes: a porta abre), **Teste: vencer**, **Teste: perder** e **Teste: reiniciar fase**. O HUD, a porta e as telas reagem igual ao jogo de verdade.
+
+## 8. Créditos da minha parte
+
+Só código próprio (C#) e primitivas da Unity (cubo, esfera, cilindro) com materiais criados no projeto. **Nenhum recurso externo.** O som de coleta e a animação da porta são do Gabriel Gama (créditos com ele).
+
+## 9. Como explicar o código na apresentação
 
 - **Por que um GameManager?** Centraliza o estado (baterias, pontos, Playing/Won/Lost). Os outros scripts só chamam `CollectBattery()`, `Win()` ou `Lose()`. É um *singleton* (`GameManager.Instance`) para qualquer script achá-lo fácil.
 - **Eventos (UnityEvent):** o GameManager não conhece o HUD nem a porta; ele só "avisa" (`onBatteriesChanged`, `onAllBatteriesCollected`, `onWin`, `onLose`). Quem quiser reage. Isso deixou o trabalho em grupo independente.
@@ -160,3 +194,5 @@ A cena precisa de um **EventSystem** para os botões funcionarem. A tecla **R** 
 - **Estado `IsPlaying`:** todo método de jogo verifica se a partida ainda está rolando, para não dar vitória e derrota ao mesmo tempo nem contar bateria depois do fim.
 - **Reinício:** `SceneManager.LoadScene` recarrega a cena; como nada usa `DontDestroyOnLoad`, tudo volta ao estado inicial. `Time.timeScale` volta a 1 porque foi zerado no fim de jogo.
 - **Porta:** se inscreve no evento `onAllBatteriesCollected`; quando ele dispara, desliga o collider que bloqueia e toca a animação (`animator.SetTrigger("Open")`).
+- **Sem pontos duplicados:** a bateria tem a flag `collected` e é destruída no mesmo frame, então não conta duas vezes. Depois do fim, `IsPlaying` é falso e nada mais soma.
+- **Placa de pressão:** guarda num `HashSet` os objetos com Rigidbody em cima; com 1 ou mais ela fica pressionada e dispara `onPressed` (abre o portão), e sem nenhum dispara `onReleased`.
