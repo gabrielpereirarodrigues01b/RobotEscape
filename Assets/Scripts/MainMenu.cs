@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
     [Header("Painéis")]
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private GameObject howToPlayPanel; // CommandsPanel importado do ApexGP
 
     [Header("Volume")]
     [SerializeField] private Slider volumeSlider;
@@ -43,24 +44,20 @@ public class MainMenu : MonoBehaviour
             volumeSlider.onValueChanged.RemoveListener(OnVolumeChanged);
     }
 
-    // Botão Jogar: carrega direto a fase
+    // Botão Jogar: usa a tela de loading se ela existir; senão, carrega direto
     public void OnPlayClicked()
     {
-        SceneManager.LoadScene(gameSceneName);
+        if (LoadingController.Instance != null)
+            LoadingController.Instance.LoadGame(gameSceneName);
+        else
+            SceneManager.LoadScene(gameSceneName);
     }
 
-    // Botão Opções: abre o painel de volume e como jogar
-    public void OnOptionsClicked()
-    {
-        mainPanel.SetActive(false);
-        optionsPanel.SetActive(true);
-    }
-
-    // Botão Voltar: volta ao menu principal
-    public void OnBackClicked()
-    {
-        ShowMain();
-    }
+    // Navegação entre os painéis
+    public void OnOptionsClicked() => ShowOnly(optionsPanel);
+    public void OnHowToPlayClicked() => ShowOnly(howToPlayPanel);
+    public void OnBackToOptionsClicked() => ShowOnly(optionsPanel);
+    public void OnBackClicked() => ShowMain();
 
     // Botão Sair
     public void OnExitClicked()
@@ -80,9 +77,19 @@ public class MainMenu : MonoBehaviour
         PlayerPrefs.SetFloat(VolumeKey, value);
     }
 
-    private void ShowMain()
+    private void ShowMain() => ShowOnly(mainPanel);
+
+    // Mostra só o painel indicado e esconde os outros
+    private void ShowOnly(GameObject panelToShow)
     {
-        mainPanel.SetActive(true);
-        optionsPanel.SetActive(false);
+        SetActiveSafe(mainPanel, panelToShow == mainPanel);
+        SetActiveSafe(optionsPanel, panelToShow == optionsPanel);
+        SetActiveSafe(howToPlayPanel, panelToShow == howToPlayPanel);
+    }
+
+    // Ignora campos vazios no Inspector, evitando NullReferenceException
+    private static void SetActiveSafe(GameObject panel, bool active)
+    {
+        if (panel != null) panel.SetActive(active);
     }
 }
