@@ -12,7 +12,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Slider volumeSlider;
 
     [Header("Cena do jogo")]
-    [SerializeField] private string gameSceneName = "Fase1";
+    [SerializeField] private string gameSceneName = "SampleScene";
 
     // Chave usada para salvar o volume entre execuções
     private const string VolumeKey = "MasterVolume";

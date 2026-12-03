@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float fallYLimit = -10f;
 
     [Header("Cenas")]
-    [SerializeField] private string menuSceneName = "Menu";
+    [SerializeField] private string menuSceneName = "MainMenu";
 
     [Header("Fim de jogo")]
     [Tooltip("Pausa o jogo (Time.timeScale = 0) ao vencer ou perder.")]
