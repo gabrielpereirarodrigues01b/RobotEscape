@@ -2,7 +2,7 @@
 
 **Responsável pela documentação e QA:** Lucas Melo
 
-**Versão do registro:** 1.1 — 02/12/2026
+**Versão do registro:** 1.2 — 03/12/2026
 
 **Projeto:** Unity 6000.3.25f1 LTS, C#, jogo 3D
 
@@ -34,7 +34,7 @@ O escopo é uma fase curta, com começo, desafio, progressão, vitória, derrota
 
 **Core loop:** explorar → superar obstáculo/interagir → coletar bateria e pontuar → repetir → liberar saída → escapar.
 
-**Controles:** pendentes de confirmação pelo responsável do personagem. Devem aparecer no menu, em instruções no jogo ou na documentação de execução.
+**Controles previstos no código:** WASD ou as setas do teclado. Confirmar a instrução visível no menu e validar os comandos em execução.
 
 **Desafios previstos:**
 
@@ -58,22 +58,22 @@ O guia da V2 informa cinco critérios positivos, cada um valendo até 2 pontos (
 
 | # | Requisito oficial / verificação | Estado pelo repositório e relato atual | Evidência a obter na versão jogável |
 |---|---|---|---|
-| 1 | Controle do personagem e mecânica principal em C# | Script de personagem não encontrado em `Assets/Scripts`; o grupo informa que ainda não há fase jogável. | Controlar robô com os comandos documentados; avançar pelo objetivo. |
-| 2 | Interação em C# altera estado do jogo | Scripts `Battery`, `ExitDoor`, `ExitZone`, `HazardZone` presentes. | Mostrar coleta/porta/estado alterando durante partida. |
-| 3 | Pontuação calculada corretamente em C# sem duplicar evento | `GameManager` implementa pontuação; regra do bônus ainda conflita com o plano. | Coletar e repetir interação; conferir valores e ausência de contagem dupla. |
-| 4 | Colisores 3D bloqueiam chão e obstáculo | Configuração da cena jogável não confirmada. | Mostrar chão e obstáculo sólido impedindo passagem. |
-| 5 | Trigger/colisão tem consequência real | Scripts preparados; integração na cena não confirmada. | Coletar item ou ativar mecanismo em jogo. |
-| 6 | Rigidbody participa de mecânica física real | Scripts de placa existem; montagem e caixa não confirmadas. | Empurrar caixa e observar gravidade/resposta física. |
-| 7 | Um prefab com pelo menos duas instâncias usadas | Nenhum prefab de gameplay encontrado na pasta `Assets` examinada. | Mostrar prefab e duas instâncias na cena ou criadas em execução. |
-| 8 | Animation Clip integrado por Animator/Animation | Não foram encontrados clips/controllers do jogo na pasta examinada. | Acionar animação e mostrar clip/controller no projeto. |
-| 9 | Música e efeito sonoro por evento; créditos externos | Scripts têm campo de som, mas arquivos de áudio não foram encontrados. | Ouvir música e repetir evento sonoro; registrar fonte/licença. |
-| 10 | Pelo menos duas cenas com transição funcional | `MainMenu` e `SampleScene` estão no Build Settings. | Fazer transição real do menu para a partida. |
-| 11 | Menu Canvas com botão funcional | Cena `MainMenu` e script presentes; botão Jogar foi apontado para `SampleScene`, execução ainda não verificada. | Clicar no botão e observar a partida abrir. |
-| 12 | HUD Canvas com pontuação e indicador de estado atualizados | Não foi encontrado script/prefab de HUD. | Mostrar pontuação e baterias/progresso acompanhando os valores reais. |
-| 13 | Vitória e derrota alcançáveis com resultados claros | Scripts de estado presentes; telas e integração pendentes. | Alcançar cada resultado por ação normal. |
-| 14 | Reinício correto após vitória e derrota | Método `RestartLevel` existe; botões/estados na UI não confirmados. | Reiniciar dos dois resultados e verificar estados sem duplicações. |
-| 15 | Dois desafios distintos e adaptação de design da equipe | Planejados; não demonstráveis antes da fase. | Percorrer os desafios e explicar a regra adaptada e seu efeito nas decisões. |
-| 16 | GDD atualizado, créditos e instruções de execução | Este documento foi atualizado; fontes de recursos e comandos finais pendentes. | Entregar GDD coerente com jogo final, créditos e instruções reproduzíveis. |
+| 1 | Controle do personagem e mecânica principal em C# | `PlayerMovement.cs` está na cena e lê WASD/setas; falta piso de fábrica para ter um percurso. | Confirmar controle em execução depois de montar o cenário. |
+| 2 | Interação em C# altera estado do jogo | GameManager, bateria, porta, saída e perigos estão ligados a objetos da cena. | Executar coleta, desbloqueio e resultado dentro da partida. |
+| 3 | Pontuação calculada corretamente em C# sem duplicar evento | Código e 100 pontos por bateria estão presentes; bônus de vitória de 500 diverge do plano. | Decidir regra e verificar pontuação em execução sem duplicação. |
+| 4 | Colisores 3D bloqueiam chão e obstáculo | Caixa, porta e outros colliders existem; nenhum piso de fábrica foi encontrado em `SampleScene`. | Construir o piso e demonstrar contato com chão e obstáculo. |
+| 5 | Trigger/colisão tem consequência real | Triggers de bateria/perigos e eventos da placa ligados ao portão estão serializados na cena. | Demonstrar cada consequência jogando. |
+| 6 | Rigidbody participa de mecânica física real | A caixa de teste tem Rigidbody; o movimento do jogador também usa Rigidbody. | Verificar empurrão, gravidade e resposta com piso e obstáculo montados. |
+| 7 | Um prefab com pelo menos duas instâncias usadas | `Battery.prefab` tem três instâncias referenciadas em `SampleScene`. | Confirmar instâncias na Hierarchy/Inspector e coletar em jogo. |
+| 8 | Animation Clip integrado por Animator/Animation | `DoorPanel.controller` e `DoorOpen.anim` estão referenciados pelo Animator da porta. | Acionar a porta em execução e conferir a animação. |
+| 9 | Música e efeito sonoro por evento; créditos externos | Música e dois efeitos estão no projeto; a cena/prefab contém referências. | Ouvir e repetir eventos; completar autoria, origem e licenças. |
+| 10 | Pelo menos duas cenas com transição funcional | Menu e fase estão no Build Settings; menu tem fluxo de loading. | Clicar em Jogar e confirmar a transição em execução. |
+| 11 | Menu Canvas com botão funcional | Menu Canvas, botão e `LoadingController` estão na cena. | Confirmar clique e carregamento no Editor. |
+| 12 | HUD Canvas com pontuação e indicador de estado atualizados | HUD não encontrado em `SampleScene`; eventos do GameManager ainda não alimentam uma interface de jogo. | Integrar HUD e demonstrar atualização de pontos e baterias. |
+| 13 | Vitória e derrota alcançáveis com resultados claros | Scripts e zonas estão na cena, mas faltam telas de resultado e um percurso com piso. | Integrar telas, montar percurso e demonstrar os dois resultados. |
+| 14 | Reinício correto após vitória e derrota | `RestartLevel` existe; botões de reinício não estão na fase. | Criar controles e validar os estados restaurados. |
+| 15 | Dois desafios distintos e adaptação de design da equipe | Caixa/placa/portão e área perigosa estão montados; sem piso não dá para provar o percurso. | Montar cenário, percorrer desafios e explicar a adaptação e decisão do jogador. |
+| 16 | GDD atualizado, créditos e instruções de execução | GDD/README existem; créditos de áudio/UI e licença/fonte do painel importado estão pendentes. | Fechar créditos e instruções após confirmar recursos com os autores. |
 
 ### Critérios agrupados da avaliação
 
@@ -85,18 +85,19 @@ O guia da V2 informa cinco critérios positivos, cada um valendo até 2 pontos (
 
 ## 6. Auditoria atual do projeto
 
-**Confirmado por inspeção dos arquivos:**
+**Confirmado por inspeção dos arquivos após integrar as branches do grupo:**
 
-- Projeto Unity 6000.3.25f1 LTS.
-- Cenas `Assets/Scenes/MainMenu.unity` e `Assets/Scenes/SampleScene.unity`; ambas aparecem habilitadas em `ProjectSettings/EditorBuildSettings.asset`.
-- `Assets/Scripts/MainMenu.cs` carrega `SampleScene` pelo botão Jogar (valor corrigido nesta colaboração).
-- Scripts de gameplay encontrados: `GameManager.cs`, `Battery.cs`, `ExitDoor.cs`, `ExitZone.cs`, `HazardZone.cs`, `PressurePlate.cs`, `MovingGate.cs` e `PlayerUtils.cs`.
-- O código do `GameManager` configura três baterias, 100 pontos por bateria e bônus de vitória de 500; o nome padrão da cena de menu foi alinhado a `MainMenu`.
-- Nenhum asset de gameplay com extensão prefab, FBX/OBJ, WAV/MP3/OGG, Animation Clip ou Animator Controller foi localizado na busca atual em `Assets`.
+- O repositório está configurado para Unity 6000.3.25f1 LTS; as cenas `MainMenu` e `SampleScene` aparecem no Build Settings.
+- `SampleScene` contém jogador com Rigidbody/PlayerMovement, câmera com CameraFollow, GameManager, três instâncias de `Battery.prefab`, caixa física, placa ligada ao portão, perigos e porta de saída.
+- A porta tem Animator e clip. Há AudioSource de música e referências aos efeitos de coleta e porta. Os arquivos LFS de áudio foram baixados nesta cópia local.
+- `PlayerSetup.cs` e `RobotEscapeMechanicsTools.cs` são utilitários do Editor; as posições sugeridas pela ferramenta de mecânicas são provisórias.
+- A cena usava a tag `Player`, mas `TagManager.asset` não a definia. A tag foi adicionada nesta atualização local.
+- A lista de GameObjects de `SampleScene` não contém piso/plataforma de fábrica nem HUD. Sem piso, não há percurso para jogar; sem HUD, progresso e pontuação não são mostrados.
+- O menu tem Canvas, opção “Como Jogar” e fluxo de loading. A transição ainda precisa ser confirmada no Editor.
 
-**Confirmado pelo grupo:** o projeto abre/executa, mas ainda não há conteúdo jogável pronto para testar.
+**Confirmado pelo grupo:** o projeto abre no Editor. Isso não confirma que a partida completa esteja jogável.
 
-**Não afirmar ainda:** que o menu realmente transita em execução, que scripts estão integrados às cenas, que há HUD, fase, prefab, áudio, animação ou que qualquer mecânica passou em playtest.
+**Estado dos testes:** nenhum comportamento foi marcado como aprovado em runtime nesta análise; foram inspecionados os arquivos, referências e vínculos serializados.
 
 ## 7. Créditos de recursos
 
@@ -104,13 +105,13 @@ Preencher com a fonte real de cada recurso externo (inclusive licença/termos). 
 
 | Recurso | Criador/autoria | Fonte ou pacote | Licença/termos | Uso no jogo | Verificado por/data |
 |---|---|---|---|---|---|
-| Robô/personagem | Pendente | Pendente | Pendente | Jogador | Pendente |
-| Modelos/objetos da fábrica | Pendente | Pendente | Pendente | Cenário | Pendente |
-| Texturas e materiais externos | Pendente | Pendente | Pendente | Cenário/personagem | Pendente |
-| Música de fundo | Pendente | Pendente | Pendente | Fase | Pendente |
-| Efeito de coleta | Pendente | Pendente | Pendente | Bateria | Pendente |
-| Efeitos de porta/perigos | Pendente | Pendente | Pendente | Eventos | Pendente |
-| Fonte, ícones e outros | Pendente | Pendente | Pendente | Interface | Pendente |
+| Personagem provisório (cápsula) | Lucas Lozano, conforme PlayerSetup | Primitiva da Unity; confirmar | Termos da Unity | Jogador | Pendente |
+| Música de fundo | Gabriel Gama, segundo guia da equipe; confirmar autoria/origem | Pendente | Pendente | Fase | Pendente |
+| Efeito de coleta | Gabriel Gama, segundo guia da equipe; confirmar autoria/origem | Pendente | Pendente | Bateria | Pendente |
+| Efeito da porta | Pendente | Pendente | Pendente | Porta | Pendente |
+| Painel “Como Jogar” importado | Pendente | Comentário em `MainMenu.cs` cita ApexGP; identificar pacote/link exato | Pendente | Menu | Pendente |
+| Recursos de interface/TextMesh Pro | Pendente | Assets importados no projeto; verificar fontes/pacotes | Pendente | Menu | Pendente |
+| Materiais e demais objetos | Equipe/ferramenta Unity; confirmar responsáveis | `Assets/Materials` e primitivas | Unity ou licença correspondente | Fase | Pendente |
 
 Se nenhum recurso externo for usado em uma linha, substituir por “não utilizado”; se for autoria do grupo, registrar o integrante responsável.
 
@@ -123,7 +124,11 @@ Se nenhum recurso externo for usado em uma linha, substituir por “não utiliza
 | 02/12/2026 | Consolidado no GDD o planejamento do grupo e o guia integral da V2. | Checklist passa a seguir as 16 exigências e a rubrica oficial compartilhada. |
 | 02/12/2026 | Registrada divergência: equipe lista seis pessoas, guia limita a cinco. | Confirmar com professor como formalizar a equipe, sem omitir contribuições reais. |
 | 02/12/2026 | Registrada divergência de pontuação: 300 planejados versus bônus de 500 no código. | Decidir e alinhar implementação, HUD e GDD. |
-| 02/12/2026 | Playtests continuam pendentes. | O grupo confirmou que ainda não existe conteúdo jogável para testar. |
+| 02/12/2026 | Playtests ficaram pendentes naquele momento. | Na data do relato, o grupo ainda não tinha conteúdo jogável para testar. |
+| 03/12/2026 | Branches `audio-animacoes` e `lucas-lozano-player` integradas localmente à `main`. | Entraram player/câmera, prefab de baterias, materiais, música, efeitos, animação e objetos de mecânica. |
+| 03/12/2026 | `SampleScene` combinada com UnityYAMLMerge. | Preservados os objetos de mecânica e jogador; conferidos 85 documentos YAML sem IDs duplicados. |
+| 03/12/2026 | Adicionada a tag `Player` em `ProjectSettings/TagManager.asset`. | Corrige a tag usada pela câmera, GameManager e scripts de interação. |
+| 03/12/2026 | Identificada ausência de piso e HUD em `SampleScene`. | Sem piso não há percurso demonstrável; sem HUD não aparecem progresso e pontuação. |
 
 ## 9. Plano de playtest — partida completa
 
@@ -132,7 +137,7 @@ Se nenhum recurso externo for usado em uma linha, substituir por “não utiliza
 | ID | Ação | Resultado esperado | Resultado observado |
 |---|---|---|---|
 | P01 | Abrir projeto e iniciar a partir do menu. | Projeto abre sem erro; botão carrega a fase. | Pendente |
-| P02 | Iniciar partida e conferir controles. | Controles informados; robô responde; HUD inicia em 0 pontos e 0/3. | Pendente |
+| P02 | Iniciar partida e conferir controles. | WASD/setas controlam o robô; HUD inicia em 0 pontos e 0/3. | Pendente |
 | P03 | Percorrer chão e tocar obstáculo sólido. | Chão sustenta e obstáculo impede passagem. | Pendente |
 | P04 | Tentar saída antes de coletar as baterias. | Porta continua bloqueada e informa objetivo; não há vitória. | Pendente |
 | P05 | Coletar uma bateria uma vez. | Bateria desaparece, contador +1, pontuação +100, efeito toca uma vez. | Pendente |
@@ -158,8 +163,8 @@ Se nenhum recurso externo for usado em uma linha, substituir por “não utiliza
 
 ## 11. Próximas ações para fechar este GDD
 
-1. Confirmar com o professor a situação da equipe de seis pessoas diante do limite de cinco.
-2. Decidir em grupo se a pontuação final é 300 ou 800, então alinhar `GameManager`, HUD e regra escrita.
-3. Confirmar nomes finais das cenas: o projeto usa `MainMenu`/`SampleScene` e os valores padrão dos scripts já estão alinhados; validar ambas as transições na Unity.
-4. Conforme os colegas integram cada parte, preencher créditos, controles, instruções e estado real do checklist.
-5. Iniciar os playtests assim que a fase estiver jogável; manter itens pendentes até a demonstração observada.
+1. Montar piso e percurso industrial em `SampleScene`; posicionar caixa, portão, baterias e perigos sobre esse percurso.
+2. Integrar HUD e telas de vitória/derrota com reinício; ligar os eventos do `GameManager` à interface.
+3. Decidir em grupo se a pontuação final é 300 ou 800 e alinhar `GameManager`, HUD e GDD.
+4. Confirmar as transições do menu e retorno; preencher créditos/fontes/licenças e comparar com o checklist oficial.
+5. Executar o playtest completo quando a fase puder ser percorrida e registrar os resultados observados.

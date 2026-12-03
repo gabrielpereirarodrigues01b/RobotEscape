@@ -2,7 +2,7 @@
 
 Projeto acadêmico de jogo 3D desenvolvido em Unity e C#. O conceito é uma aventura curta em que um pequeno robô explora uma fábrica abandonada, coleta baterias e tenta alcançar a saída.
 
-> **Estado atual:** o projeto Unity abre no Editor, mas a fase ainda está em desenvolvimento e não há uma partida completa pronta para jogar ou testar. Os scripts de mecânicas são componentes preparados para integração; sua presença não significa que estejam ligados a uma fase funcional.
+> **Estado atual:** as contribuições das branches de personagem e áudio/animação já estão integradas nesta cópia local. `SampleScene` contém o robô, a câmera, três baterias, objetos de mecânica, áudio e a porta animada. Ainda faltam o piso e o percurso industrial, o HUD e as telas finais; a partida completa não está pronta para jogar do início ao fim.
 
 ## Requisitos
 
@@ -33,6 +33,7 @@ As duas cenas estão listadas no Build Settings. Não há build executável incl
 - Evitar buracos e outras áreas perigosas.
 - Vencer ao alcançar a saída; perder ao entrar em perigo ou cair.
 - Permitir reiniciar após vitória ou derrota.
+- Movimento previsto: WASD ou setas do teclado.
 
 Essas regras descrevem o planejamento. A pontuação final ainda precisa ser alinhada: o `GameManager` também prevê bônus de 500 pontos ao vencer, enquanto o planejamento indica 300 pontos pelas três baterias.
 
@@ -40,11 +41,17 @@ Essas regras descrevem o planejamento. A pontuação final ainda precisa ser ali
 
 ```text
 Assets/
-  Scenes/              Cenas MainMenu e SampleScene
-  Scripts/             Script do menu e mecânicas de gameplay
+  Animations/           Clip e Animator Controller da porta
+  Audio/                Música e efeitos sonoros
+  Editor/               Ferramenta de configuração do personagem
+  Materials/            Materiais da fase e dos itens
+  Prefabs/              Prefab reutilizável de bateria
+  Scenes/               Cenas MainMenu e SampleScene
+  Scripts/              Menu, jogador, câmera e gameplay
     Gameplay/           Baterias, GameManager, porta, saída, perigos,
-                        placa de pressão, portão e utilitário do jogador
-  Settings/             Configurações de renderização
+                        placa de pressão, portão e ferramentas do Editor
+    Player/             Movimento e acompanhamento da câmera
+  UI/                   Recursos visuais do menu
 Packages/               Dependências da Unity
 ProjectSettings/        Configuração do projeto e cenas de build
 GDD_ROBOT_ESCAPE.md      GDD, requisitos, créditos e roteiro de playtest
@@ -63,14 +70,18 @@ GUIA_GABRIEL_NOGUEIRA.md Guia de integração das mecânicas
 | `PressurePlate.cs` | Reagir a jogador ou objeto físico sobre a placa. |
 | `MovingGate.cs` | Abrir ou fechar um portão por evento. |
 | `PlayerUtils.cs` | Reconhecer o jogador pela tag `Player`. |
+| `PlayerMovement.cs` | Mover e girar o robô usando Rigidbody e teclado. |
+| `CameraFollow.cs` | Acompanhar o jogador com a câmera principal. |
+| `LoadingController.cs` | Exibir o loading e trocar para a cena de jogo. |
+| `RobotEscapeMechanicsTools.cs` | Criar e verificar objetos de mecânica no Editor. |
+| `PlayerSetup.cs` | Configurar jogador, Rigidbody e câmera pelo menu do Editor. |
 
 ## Pendências principais
 
-- Integrar o controle do robô e definir os comandos.
-- Montar a fase, o personagem e os desafios no Editor.
-- Ligar os scripts aos objetos e confirmar colisores e Rigidbody 3D.
-- Criar o HUD e as telas de vitória/derrota com reinício.
-- Adicionar e creditar música, efeitos sonoros e animação.
+- Construir o piso e o percurso industrial para sustentar o jogador e os desafios.
+- Integrar o HUD com pontuação/progresso e as telas de vitória/derrota com reinício.
+- Conferir as transições do menu e as mecânicas dentro da Unity.
+- Confirmar fontes, autoria e licenças do áudio e dos recursos importados para o menu.
 - Alinhar a pontuação final e conferir o fluxo de retorno ao menu.
 - Executar o roteiro de playtests depois que houver uma versão jogável.
 
@@ -87,4 +98,4 @@ Consulte o [GDD e checklist do projeto](GDD_ROBOT_ESCAPE.md) para o estado detal
 
 ## Créditos
 
-Os créditos e as licenças dos recursos devem ser preenchidos no GDD conforme os modelos, sons, texturas e outros assets forem integrados. Não há nesta versão uma lista confirmada de recursos externos.
+O GDD registra os créditos confirmados e as fontes/licenças ainda pendentes. O comentário do menu cita um painel “Como Jogar” importado do ApexGP; o pacote e seus termos de uso precisam ser identificados.
