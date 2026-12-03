@@ -91,7 +91,7 @@ O guia da V2 informa cinco critérios positivos, cada um valendo até 2 pontos (
 - `SampleScene` contém jogador com Rigidbody/PlayerMovement, câmera com CameraFollow, GameManager, três instâncias de `Battery.prefab`, caixa física, placa ligada ao portão, perigos e porta de saída.
 - A porta tem Animator e clip. Há AudioSource de música e referências aos efeitos de coleta e porta. Os arquivos LFS de áudio foram baixados nesta cópia local.
 - `PlayerSetup.cs` e `RobotEscapeMechanicsTools.cs` são utilitários do Editor; as posições sugeridas pela ferramenta de mecânicas são provisórias.
-- A cena usava a tag `Player`, mas `TagManager.asset` não a definia. A tag foi adicionada nesta atualização local.
+- A cena usava a tag `Player`, mas `TagManager.asset` não a definia. A tag foi adicionada nesta atualização e publicada na `main`.
 - A lista de GameObjects de `SampleScene` não contém piso/plataforma de fábrica nem HUD. Sem piso, não há percurso para jogar; sem HUD, progresso e pontuação não são mostrados.
 - O menu tem Canvas, opção “Como Jogar” e fluxo de loading. A transição ainda precisa ser confirmada no Editor.
 
@@ -125,7 +125,7 @@ Se nenhum recurso externo for usado em uma linha, substituir por “não utiliza
 | 02/12/2026 | Registrada divergência: equipe lista seis pessoas, guia limita a cinco. | Confirmar com professor como formalizar a equipe, sem omitir contribuições reais. |
 | 02/12/2026 | Registrada divergência de pontuação: 300 planejados versus bônus de 500 no código. | Decidir e alinhar implementação, HUD e GDD. |
 | 02/12/2026 | Playtests ficaram pendentes naquele momento. | Na data do relato, o grupo ainda não tinha conteúdo jogável para testar. |
-| 03/12/2026 | Branches `audio-animacoes` e `lucas-lozano-player` integradas localmente à `main`. | Entraram player/câmera, prefab de baterias, materiais, música, efeitos, animação e objetos de mecânica. |
+| 03/12/2026 | Branches `audio-animacoes` e `lucas-lozano-player` integradas e publicadas na `main`. | Entraram player/câmera, prefab de baterias, materiais, música, efeitos, animação e objetos de mecânica. |
 | 03/12/2026 | `SampleScene` combinada com UnityYAMLMerge. | Preservados os objetos de mecânica e jogador; conferidos 85 documentos YAML sem IDs duplicados. |
 | 03/12/2026 | Adicionada a tag `Player` em `ProjectSettings/TagManager.asset`. | Corrige a tag usada pela câmera, GameManager e scripts de interação. |
 | 03/12/2026 | Identificada ausência de piso e HUD em `SampleScene`. | Sem piso não há percurso demonstrável; sem HUD não aparecem progresso e pontuação. |

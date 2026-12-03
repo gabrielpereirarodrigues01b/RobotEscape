@@ -2,7 +2,7 @@
 
 Projeto acadêmico de jogo 3D desenvolvido em Unity e C#. O conceito é uma aventura curta em que um pequeno robô explora uma fábrica abandonada, coleta baterias e tenta alcançar a saída.
 
-> **Estado atual:** as contribuições das branches de personagem e áudio/animação já estão integradas nesta cópia local. `SampleScene` contém o robô, a câmera, três baterias, objetos de mecânica, áudio e a porta animada. Ainda faltam o piso e o percurso industrial, o HUD e as telas finais; a partida completa não está pronta para jogar do início ao fim.
+> **Estado atual:** as contribuições das branches de personagem e áudio/animação já estão integradas à `main`. `SampleScene` contém o robô, a câmera, três baterias, objetos de mecânica, áudio e a porta animada. Ainda faltam o piso e o percurso industrial, o HUD e as telas finais; a partida completa não está pronta para jogar do início ao fim.
 
 ## Requisitos
 
