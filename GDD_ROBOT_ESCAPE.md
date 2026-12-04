@@ -2,13 +2,15 @@
 
 **Responsável pela documentação e QA:** Lucas Melo
 
-**Versão do registro:** 2.2 — 04/12/2026
+**Versão do registro:** 2.3 — 04/12/2026
 
 **Projeto:** Unity 6000.3.25f1 LTS, C#, URP, jogo 3D
 
 **Documento completo:** [`Docs/GDD_Robot_Escape.pdf`](Docs/GDD_Robot_Escape.pdf) (história, decisões de design, sistemas, telas, prints e mapas). Este arquivo resume o estado do projeto e acompanha requisitos e testes.
 
 **Status:** jogo completo do menu à Fase 3. A apresentação foi feita em 03/12/2026; depois dela entraram os ajustes de 04/12 registrados na seção 7.
+
+**Jogar no navegador:** [Robot Escape no Unity Play](https://play.unity.com/en/games/d3d87b68-b17e-4144-9bbe-9dc0315e77d7/robot-escape)
 
 ## 1. Conceito e escopo
 
@@ -75,7 +77,7 @@ Robot Escape é um jogo 3D curto de exploração e quebra-cabeça. Um robô pres
 | 13 | Vitória e derrota claras | Telas com resultado, pontos e motivo da derrota. | Cair no fosso; vencer a Fase 1 |
 | 14 | Reinício correto | R ou Reiniciar recarregam a fase do zero, mantendo os pontos anteriores. | Perder e apertar R |
 | 15 | Dois desafios distintos e adaptação | Caixa e placa, travessias com tempo e precisão; adaptações na seção 7. | Fase 1 e Fase 2 |
-| 16 | GDD, créditos e instruções | Este arquivo, o PDF em `Docs/` e o README. | Entregar com o projeto |
+| 16 | GDD, créditos e instruções | Este arquivo, o PDF em `Docs/` e o README (com o link do Unity Play). | Entregar com o projeto |
 
 ## 6. Créditos de recursos
 
@@ -108,10 +110,11 @@ Robot Escape é um jogo 3D curto de exploração e quebra-cabeça. Um robô pres
 | 04/12/2026 | Corredor da Fase 2 com ritmo fixo e vãos de 2,5 m; corredor da caixa com 4,5 m; caixas de cenário fixas e azuis. | O corredor confundia, a caixa ficava presa e uma caixa de decoração atrapalhava. |
 | 04/12/2026 | Fase 3: bateria dentro do anel giratório do reator; onda de pulsos que vai, volta e para. | O reator não tinha objetivo e a onda não deixava voltar. |
 | 04/12/2026 | Pontes sem cintilar: grade menos brilhante, filtro trilinear/anisotrópico e MSAA 4x; luzes dos fossos fixas. | A ponte parecia piscar quando a câmera andava. |
+| 04/12/2026 | Versão para navegador publicada no Unity Play: nível de qualidade **Web** (MSAA 2x, sem sombras nas luzes extras), compressão Gzip e botão Sair escondido na Web. | Qualquer pessoa joga pelo link, sem instalar; o PC continua com a qualidade cheia. |
 
 ## 8. Plano de playtest
 
-Testes no Editor em 03/12 e 04/12/2026.
+Testes no Editor em 03/12 e 04/12/2026; a versão Web foi testada no navegador em 04/12.
 
 | ID | Ação | Resultado esperado | Resultado observado |
 |---|---|---|---|
@@ -129,9 +132,10 @@ Testes no Editor em 03/12 e 04/12/2026.
 | P12 | Ouvir o áudio (música no menu, robô mais alto que o ambiente). | Volume muda na hora; sons repetem nos eventos. | **Pendente: conferir com som** |
 | P13 | Percorrer as Fases 2 e 3 inteiras jogando, até “Você escapou!”. | Todas as placas, baterias e a saída alcançáveis. | **Pendente** |
 | P14 | Build para Windows. | Abre sem erros e roda do menu até a Fase 3. | Build abre sem erros no log; **jogar até a Fase 3 pendente** |
+| P15 | Versão Web (Unity Play). | Carrega no navegador e roda do menu até a Fase 3. | Menu e Fase 1 carregam no Chromium; **jogar até a Fase 3 no navegador pendente** |
 
 ## 9. Pendências
 
 1. Registrar origem e licença da música e dos efeitos de coleta e da porta (Gabriel Gama).
-2. Fazer os testes P12 a P14 e anotar o resultado.
+2. Fazer os testes P12 a P15 e anotar o resultado.
 3. Confirmar com o professor o registro da equipe de seis pessoas.

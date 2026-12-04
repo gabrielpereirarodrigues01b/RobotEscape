@@ -35,6 +35,24 @@ public class MainMenu : MonoBehaviour
         }
 
         ShowMain();
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // No navegador o Application.Quit não fecha nada: esconde o botão SAIR
+        HideExitButton();
+#endif
+    }
+
+    // Procura o botão pelo nome do objeto ("Exit") dentro do painel principal
+    private void HideExitButton()
+    {
+        if (mainPanel == null) return;
+
+        foreach (Transform child in mainPanel.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name != "Exit") continue;
+            child.gameObject.SetActive(false);
+            return;
+        }
     }
 
     private void OnDestroy()

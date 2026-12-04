@@ -2,7 +2,9 @@
 
 Projeto acadêmico de jogo 3D em Unity e C#. Um pequeno robô preso numa fábrica abandonada precisa coletar baterias, empurrar caixas até placas de pressão e desviar de pisos elétricos e lasers para chegar à saída. São três fases, cada uma maior e mais difícil que a anterior.
 
-> **Estado atual (04/12/2026):** jogo completo do menu à Fase 3, com HUD, pausa, vitória, derrota, reinício, pontuação acumulada entre as fases e telas de carregamento. O GDD completo está em [`Docs/GDD_Robot_Escape.pdf`](Docs/GDD_Robot_Escape.pdf).
+**▶ Jogue no navegador:** [Robot Escape no Unity Play](https://play.unity.com/en/games/d3d87b68-b17e-4144-9bbe-9dc0315e77d7/robot-escape) (PC com teclado e mouse; o primeiro carregamento baixa cerca de 27 MB).
+
+> **Estado atual (04/12/2026):** jogo completo do menu à Fase 3, com HUD, pausa, vitória, derrota, reinício, pontuação acumulada entre as fases e telas de carregamento. Publicado no Unity Play. O GDD completo está em [`Docs/GDD_Robot_Escape.pdf`](Docs/GDD_Robot_Escape.pdf).
 
 ## Requisitos
 
@@ -27,6 +29,17 @@ Ordem das cenas no Build Settings: `MainMenu`, `SampleScene` (Fase 1), `Fase2`, 
 ### Build para Windows
 
 Menu **Robot Escape › Gerar Build do Jogo (Windows)**. O executável é gerado em `Builds/RobotEscape/RobotEscape.exe`. A pasta `Builds/` fica fora do Git.
+
+### Versão para navegador (Unity Play)
+
+1. No Unity Hub, adicione o módulo **Web Build Support** à Unity 6000.3.25f1 (**Gerenciar › Adicionar módulos**) e reabra o projeto.
+2. Menu **Robot Escape › Gerar Build Web (Unity Play)**. A ferramenta troca a plataforma para Web, usa o nível de qualidade **Web** (MSAA 2x e sem sombras nas luzes extras, mais leve para o navegador) e gera a build em `Builds/RobotEscape_Web`.
+3. Em **File › Build Profiles › Web**, clique em **Publish to Play** e entre com a conta Unity. Para atualizar o jogo que já está no ar, escolha o jogo existente em vez de **New game**.
+4. Na primeira publicação o Unity Play usa o caminho da pasta como título. Corrija em **play.unity.com › My Games › Edit** (título, descrição e capa).
+
+Versão publicada: [https://play.unity.com/en/games/d3d87b68-b17e-4144-9bbe-9dc0315e77d7/robot-escape](https://play.unity.com/en/games/d3d87b68-b17e-4144-9bbe-9dc0315e77d7/robot-escape).
+
+No navegador a música do menu só começa depois do primeiro clique, e o botão **SAIR** fica escondido (o navegador não deixa o jogo se fechar).
 
 ## Controles
 
@@ -91,6 +104,7 @@ GUIA_GABRIEL_NOGUEIRA.md Guia de integração das mecânicas
 | Criar Fases 2 e 3 - Gabriel Pereira | Gera as cenas Fase2 e Fase3 e atualiza a Fase 1 e o MainMenu. |
 | Ajustar Áudio, Menu e Porta - Gabriel Pereira | Música só no menu, ambiente e sons do robô nas fases, painel de comandos, loading de 8 s. |
 | Gerar Build do Jogo (Windows) | Gera o executável em `Builds/RobotEscape`. |
+| Gerar Build Web (Unity Play) | Gera a versão para navegador em `Builds/RobotEscape_Web`, com o nível de qualidade Web. |
 | Testes (Play Mode) | Leva o robô a pontos da fase, coleta bateria e vence a fase (só no Editor). |
 
 ## Scripts principais
